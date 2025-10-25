@@ -1,0 +1,280 @@
+/* Simple reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: #f5f7fb;
+  color: #222
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 20, 30, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 20
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px
+}
+
+.logo span {
+  color: #2b6cb0
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px
+}
+
+.nav-links a {
+  color: #4a5568
+}
+
+.sidebar-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 18px
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 64px)
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #fff;
+  padding: 16px;
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+  transition: transform .25s ease, width .25s ease
+}
+
+.sidebar.collapsed {
+  transform: translateX(-110%);
+  position: absolute;
+  z-index: 30
+}
+
+.filter-section {
+  margin-bottom: 20px
+}
+
+.filter-section h3 {
+  margin: 0 0 8px 0
+}
+
+.filter-section input[type="text"],
+.filter-section input[type="search"],
+.filter-section input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 20px
+}
+
+.main.full {
+  margin-left: 0
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px
+}
+
+.view-toggle button {
+  border: 1px solid transparent;
+  background: #fff;
+  padding: 8px 10px;
+  margin-left: 6px;
+  border-radius: 6px;
+  cursor: pointer
+}
+
+.view-toggle .active {
+  background: #2b6cb0;
+  color: #fff
+}
+
+/* Grid cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px
+}
+
+.property-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(35, 47, 58, 0.06);
+  transition: transform .18s ease
+}
+
+.property-card:hover {
+  transform: translateY(-6px)
+}
+
+.property-card .img-wrap {
+  width: 100%;
+  height: 180px;
+  overflow: hidden
+}
+
+.property-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block
+}
+
+.card-body {
+  padding: 12px
+}
+
+.card-body h4 {
+  margin: 0 0 8px
+}
+
+.card-body .location {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 6px
+}
+
+.card-body .price {
+  font-weight: 700
+}
+
+/* List view */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px
+}
+
+.property-list-item {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(35, 47, 58, 0.06)
+}
+
+.property-list-item img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px
+}
+
+.list-body h4 {
+  margin: 0 0 6px
+}
+
+.list-body .description {
+  margin: 6px 0;
+  color: #4a5568
+}
+
+.list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+.btn-primary {
+  background: #2b6cb0;
+  color: #fff;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer
+}
+
+.no-results {
+  padding: 18px;
+  background: #fff;
+  border-radius: 8px
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr)
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+    background-color: rgb(217, 56, 56);
+  }
+
+  .sidebar {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    height: calc(100% - 64px);
+    transform: translateX(-110%);
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(0)
+  }
+
+  .sidebar-toggle {
+    display: block;
+    background-color: rgb(196, 41, 41) ;
+  }
+
+  .grid {
+    grid-template-columns: repeat(1, 1fr)
+  }
+
+  .property-card .img-wrap {
+    height: 160px
+  }
+
+  .property-list-item {
+    flex-direction: column;
+    align-items: flex-start
+  }
+
+  .property-list-item img {
+    width: 100%;
+    height: 200px
+  }
+}
+
+/* small polish */
+.view-toggle i {
+  pointer-events: none
+}
